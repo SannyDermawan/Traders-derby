@@ -1,0 +1,51 @@
+name: Deploy to BSC testnet
+
+# Manual start only. Nothing in this repository starts it by itself.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # only to save the public addresses in config/
+
+concurrency:
+  group: testnet
+  cancel-in-progress: false
+
+jobs:
+  testnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Check the secret and the balance
+        env:
+          TESTNET_DEPLOYER_KEY: ${{ secrets.TESTNET_DEPLOYER_KEY }}
+        run: |
+          if [ -z "$TESTNET_DEPLOYER_KEY" ]; then
+            echo "::error::The repository secret TESTNET_DEPLOYER_KEY is missing. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          npm run -s testnet:check
+      - name: Deploy, run the contests, prove one full round
+        env:
+          TESTNET_DEPLOYER_KEY: ${{ secrets.TESTNET_DEPLOYER_KEY }}
+        run: npm run -s testnet
+      - name: Save public addresses and progress
+        if: always()
+        run: |
+          git add config/testnet.json config/testnet.progress.json 2>/dev/null || git add config
+          git diff --cached --quiet && exit 0
+          if git diff --cached | grep -iE '"?(private ?key|secret)"?\s*:'; then
+            echo "::error::A secret-looking field was found. Nothing was saved."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save BSC testnet addresses"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
