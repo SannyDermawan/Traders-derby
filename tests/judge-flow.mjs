@@ -53,6 +53,8 @@ for (let run = 1; run <= runs; run++) {
   await until('paid', () => open('#d4') || text('#pe'), 180);
   if (!open('#d4')) throw new Error(text('#pe'));
   mark('paid to a new wallet');
+  const shown = text('#hs').match(/You did it all in (\d+):(\d\d)/);
+  if (!shown || Math.abs(+shown[1] * 60 + +shown[2] - T['paid to a new wallet']) > 3) throw new Error('The end screen shows the wrong total time: ' + text('#hs'));
   results.push({ seconds: T, result, amount, to });
   console.log(`run ${run}:`, T, '\n  ', result, '\n  ', amount, 'sent to', to);
   click('#d4 [data-x]');
