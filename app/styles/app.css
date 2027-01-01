@@ -76,5 +76,5 @@ dialog.wide{width:min(1000px,100% - 28px)}.fw{display:grid;grid-template-columns
 .fl{grid-auto-rows:64px}@media(max-width:760px){.fl{grid-auto-rows:54px}}
 
 /* additions to the design: simulation label on every screen size, links in the last dialog */
-.pre.sim{background:#ff8f2b;color:#07080f;font-weight:500}.pre.sim span{display:inline}
+.pre.sim{min-height:44px;background:#ff8f2b;color:#07080f;font-weight:500}.pre.sim span{display:inline}
 .tr3 code a,.fr code a,.fr .kv a{text-decoration:underline;text-underline-offset:3px}#kb p{margin:0 0 8px}#pe:empty,#se2:empty,#we:empty{display:none}#pe{margin:8px 0 0!important}

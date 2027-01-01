@@ -14,6 +14,6 @@ export default {
   outputFileTracingExcludes: { '*': ['./lib/chain/*.gz', './node_modules/hardhat/**/*', './node_modules/@nomicfoundation/**/*', './node_modules/solc/**/*'] },
   headers: async () => [
     { source: '/(art|fonts|zk)/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
-    { source: '/:path*', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'no-referrer' }, { key: 'X-Frame-Options', value: 'DENY' }] },
+    { source: '/:path*', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'no-referrer' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
   ],
 };
