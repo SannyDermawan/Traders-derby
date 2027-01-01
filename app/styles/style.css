@@ -168,3 +168,5 @@ footer{background:#07080f}.gs .gr img{width:128%;max-width:none;max-height:none}
 
 /* The hero art is wider than the page on purpose. Clip it, so a keyboard or a script can't scroll the page sideways. */
 html,body,#top,section,footer{overflow-x:clip}
+/* The zoomed hero art reaches up behind the menu. Keep the menu on top, so its links can be pressed. */
+.hero nav.top{position:relative;z-index:5}
