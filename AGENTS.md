@@ -16,6 +16,7 @@ npm test                         # contracts and privacy, about 90 seconds
 npm run test:bugs                # 22 planted bugs, several minutes
 npm run test:flow                # needs `npm run dev` in another terminal
 npm run test:flow -- --simulation
+npm run test:states              # needs `npm run dev` too
 npm run verify -- <contest address>
 npm run testnet:rehearse         # the testnet setup on a local chain, about 6 minutes
 npm run build

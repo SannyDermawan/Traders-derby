@@ -11,7 +11,7 @@ Machine: Linux container, 4 cores, 16 GB, Node.js 22. Dates are 1 January 2027.
 | Privacy tests, `npm test` | 10 of 10 pass |
 | Planted bugs, `npm run test:bugs` | 22 of 22 caught. The first run caught 21, see below |
 | Problem states, `npm run test:states` | 11 of 11 pass. The first runs had failures, see below |
-| Judge flow on the local chain, five runs, `npm run test:flow -- --runs 5` | FLOW5 |
+| Judge flow on the local chain, six runs in a row, `npm run test:flow -- --runs 6` | 83.2 to 93 seconds from Start to money received. The first set stopped at round five, see below |
 | Fresh clone with no internet | Clone 1 s, install 15 s, first page after 6 s, money received 85.6 s after pressing Start |
 | Full testnet setup rehearsed on a local chain, `npm run testnet:rehearse` | Finished: 37-player TOAST Cup, one 12-player round, contests open. 345 transactions, 0.068 BNB gas, at most 0.287 BNB in use |
 | Recompute the local TOAST Cup, `npm run verify` | 37 of 37 scores match, same winner |
@@ -36,7 +36,18 @@ Machine: Linux container, 4 cores, 16 GB, Node.js 22. Dates are 1 January 2027.
 
 `npm run test:flow` loads the real page and presses its real buttons in a simulated page (jsdom) against a running site. It signs, makes the proofs and waits for the chain like a visitor. Two things are not in that time: a person reading the screens, and network delay to BSC testnet. It also checks every request the page sends: none contained a private key or a seed.
 
-FLOWTABLE
+Seconds since pressing Start (run 1) or Continue (later runs):
+
+| Run | Deposit paid | 12 wallets open | Round over | In the shared pool | Paid to a new wallet |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2.2 | 7.7 | 68.3 | 74.9 | 86 |
+| 2 | 1.5 | 6.6 | 67.3 | 74.1 | 88.2 |
+| 3 | 1.6 | 6.9 | 67.5 | 74.8 | 89.3 |
+| 4 | 1.6 | 6.7 | 67.7 | 76.8 | 93 |
+| 5 | 2.2 | 7.9 | 68.2 | 76.9 | 83.2 |
+| 6 | 1.7 | 7.6 | 68.3 | 77.1 | 90.6 |
+
+1196 requests, 0 with a private key or seed, no other hosts contacted.
 
 ## Failures on the way
 
@@ -50,3 +61,5 @@ FLOWTABLE
 | Two visitors got the same last seat | The server handed out any free round | A seat is held for a minute, and a late visitor gets another round |
 | The round could run out behind a dialog | The minute starts on the chain, the dialog waited for a press | Moves on by itself after 3 seconds |
 | Landing page could be pushed sideways, menu links were covered by the hero art | Art larger than the page | Clipped, menu on top |
+| Fifth round in a row: "This wallet has 0.00588 test BNB and the deposit needs 0.01107" | The demo wallet was filled once, at the start | It is filled again when low. Six rounds in a row pass |
+| The example leaderboard showed "−NaN%" for a moment | The first animation frame can carry a time before the start | The value can't go below zero |

@@ -50,6 +50,7 @@ Open http://localhost:3000. The command starts a chain inside Node with a record
 | --- | --- |
 | `npm run dev` | The site with its own local chain |
 | `npm test` | Contract and privacy tests |
+| `npm run test:states` | The same page with things going wrong: rejected wallet, wrong network, lost connection, taken seat |
 | `npm run test:flow` | Plays the judge flow on a running `npm run dev` by pressing the page's buttons, and times it |
 | `npm run test:bugs` | Plants 22 bugs one at a time and checks that the tests catch each one |
 | `npm run verify -- <contest address>` | Recomputes every score of a contest from the chain |
@@ -137,7 +138,18 @@ Left out on purpose: X login and identity checks (they would reveal who you are)
 Full record with failures: **[docs/TESTS.md](docs/TESTS.md)**.
 
 <!-- RESULTS -->
-Measured on the local chain so far. Testnet runs are pending.
+Measured on 1 January 2027 on the local chain. Testnet runs are not done yet.
+
+| What | Result |
+| --- | --- |
+| Start to money received, six rounds in a row | 83.2 to 93 seconds |
+| Fresh clone without internet, same path | 85.6 seconds |
+| Contract and privacy tests | 43 of 43 pass |
+| Bugs planted in the contracts | 22 of 22 caught (21 in the first run) |
+| Problem states, such as a rejected wallet or a lost connection | 11 of 11 pass |
+| Real wallets, phones, BSC testnet | Not done yet |
+
+Everything that failed on the way is in [docs/TESTS.md](docs/TESTS.md). Design check: [docs/ui-check](docs/ui-check/README.md).
 <!-- /RESULTS -->
 
 ## Limits
