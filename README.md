@@ -4,7 +4,7 @@
 
 ![Three players on a podium, each holding a contest wallet while their main wallet stays under a cloth](docs/img/x-post.jpg)
 
-**Website:** <!-- SITE -->not deployed yet<!-- /SITE --> · **Video:** pending, the link goes here · **Network:** BSC testnet (chain 97) and a local chain. Mainnet is switched off in the code.
+**Website:** https://traders-derby.vercel.app · **Video:** pending, the link goes here · **Network:** BSC testnet (chain 97) and a local chain. Mainnet is switched off in the code.
 
 > **Status on 1 January 2027.** The whole flow runs on the local chain that comes with this repo. The contracts are **not on BSC testnet yet**, so the website plays a round simulated in your browser, and every screen says "Simulation, not on the blockchain". Testnet addresses, BscScan links and testnet times are listed as pending below.
 
@@ -152,6 +152,7 @@ Measured on the local chain so far. Testnet runs are pending.
 - **One person can join twice.** Each entry needs its own deposit.
 - **A small pool is cheap to push** from outside the contest. That is why there is a minimum pool size. It makes pushing more expensive, not impossible.
 - **Bots bring long contests forward.** On free hosting, a contest's next stage may start late, when someone visits or the daily timer runs.
+- **Small change stays behind.** Money leaves in whole pieces of 0.001 BNB. What is left below that, up to a tenth of a practice deposit, pays for gas.
 - **No audit.** Our own tests are not one.
 
 **Possible misuse.** A shared pool could be used to hide where money came from. Only fixed contest deposits go in, only contest balances and prizes come out, and contest trades are public. That reduces the risk and doesn't remove it. Real money would need an audit and legal advice first.

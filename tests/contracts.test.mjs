@@ -138,6 +138,19 @@ describe('one full round', () => {
     await rejects(() => w.trade(p, true, E('0.05')), /more than you have/);
     await rejects(() => w.trade(p, false, 1n), /more than you have/);
   });
+  it('a gift is not picked up by the next trade either', async () => {
+    const p = ps[8];
+    await w.ctx.send({ address: WBNB, abi: abi.wbnb }, 'deposit', [], { value: E('0.1') });
+    await w.ctx.send({ address: WBNB, abi: abi.wbnb }, 'transfer', [p.account.address, E('0.1')]);
+    const before = await w.ctx.read(p.account, 'cash');
+    await w.trade(p, true, E('0.002'));
+    assert.ok((await w.ctx.read(p.account, 'cash')) < before, 'a gift of BNB became cash when buying');
+    const coins = await w.ctx.read(p.account, 'coins');
+    await w.ctx.send({ address: w.KITE.token, abi: abi.token }, 'transfer', [p.account.address, 10n ** 21n]);
+    await w.trade(p, false, coins / 2n);
+    assert.equal(await w.ctx.read(p.account, 'coins'), coins - coins / 2n, 'gifted coins became the player\u2019s when selling');
+    assert.ok((await w.ctx.read(p.account, 'cash')) <= TERMS.stake, 'a gift of BNB became cash when selling');
+  });
   it('cannot be scored or cashed out while it runs', async () => {
     await rejects(() => w.ctx.send(c, 'snapshot'), /not ended/);
     await rejects(() => w.cashOut(ps[0]), /not scored yet/);

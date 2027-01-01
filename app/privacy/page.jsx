@@ -27,6 +27,7 @@ export default function Page() {
         <Item title="Moving money from the new wallet to your main wallet">That connects them again. The app warns you before you send.</Item>
         <Item title="One person can join twice">Every entry needs its own deposit and fee, but nothing stops a second entry.</Item>
         <Item title="Prices can be pushed from outside the contest">A small pool is cheap to move. That is why a contest can’t open until the pool holds at least 200 times one player’s starting amount.</Item>
+        <Item title="Small change stays behind">Money leaves in whole pieces. Whatever is smaller than the smallest piece pays for gas.</Item>
         <Item title="Names are not checked">Anyone can use any name. A name here doesn’t prove who someone is.</Item>
         <Item title="A demo wallet lives in your browser">Its key is kept in this browser so a reload doesn’t lose your round. It holds test BNB only.</Item>
       </div>

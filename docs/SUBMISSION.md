@@ -8,7 +8,7 @@ Everything the forms ask for, ready to copy. Nothing has been submitted.
 | Track | Four.meme: Private Moves, Public Memes |
 | One sentence | Win trading contests on Four.meme coins while your main wallet stays private. |
 | Code | https://github.com/SannyDermawan/Traders-derby |
-| Website | <!-- SITE -->pending<!-- /SITE --> |
+| Website | https://traders-derby.vercel.app |
 | Video, 2 to 3 minutes | **Pending.** The owner makes it |
 | X post | **Pending.** Texts in [X-POST.md](X-POST.md) |
 | Network | BSC testnet, chain 97 |
