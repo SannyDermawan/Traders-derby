@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+.vercel
+.wallet/
+.local/
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+# private working material, never part of this repo
+*PROMPT*.md
+*PRD*.pdf
+berita/
+referensi/
+preview-foto/
+bukti/
