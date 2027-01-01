@@ -165,3 +165,6 @@ footer{background:#07080f}.gs .gr img{width:128%;max-width:none;max-height:none}
 
 .gs .gr button{position:relative}.gs .gr code{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:500 12px "Geist Mono",monospace;color:#07080f;pointer-events:none}.gs .gr .x code{opacity:.4}
 @media(max-width:700px){.gs .gr{grid-template-columns:repeat(4,1fr);grid-auto-rows:84px}.gs .gr img{width:84%}.gs .gr code{bottom:2px}}
+
+/* The hero art is wider than the page on purpose. Clip it, so a keyboard or a script can't scroll the page sideways. */
+html,body,#top,section,footer{overflow-x:clip}
