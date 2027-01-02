@@ -10,6 +10,8 @@
 | [PancakeSwap V2](https://github.com/pancakeswap) and WBNB contracts | GPL-3.0 and as published on BscScan | On-chain code recorded from BSC testnet in `lib/chain/fixture.json.gz`, for the local chain only |
 | [viem](https://viem.sh), [Next.js](https://nextjs.org), [React](https://react.dev), [Hardhat](https://hardhat.org), [solc-js](https://github.com/ethereum/solc-js), [jsdom](https://github.com/jsdom/jsdom) | MIT | npm |
 | [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) | SIL OFL 1.1 | `public/fonts/` |
+| [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) | SIL OFL 1.1 | `public/fonts/` |
+| [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1 | `public/fonts/` |
 | [Geist Mono](https://github.com/vercel/geist-font) | SIL OFL 1.1 | `public/fonts/` |
 
 Characters, coin pictures and the hero animation in `public/art` were made for this project.
