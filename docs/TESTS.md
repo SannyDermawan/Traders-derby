@@ -67,3 +67,4 @@ Seconds since pressing Start (run 1) or Continue (later runs):
 | Landing page could be pushed sideways, menu links were covered by the hero art | Art larger than the page | Clipped, menu on top |
 | Fifth round in a row: "This wallet has 0.00588 test BNB and the deposit needs 0.01107" | The demo wallet was filled once, at the start | It is filled again when low. Six rounds in a row pass |
 | The example leaderboard showed "−NaN%" for a moment | The first animation frame can carry a time before the start | The value can't go below zero |
+| 2 January 2027, first MetaMask try on the website: the round was a simulation, nothing reached the chain | The server had a key it could not read, and the site still promised testnet | The site checks the key before it promises testnet. The MetaMask test has to be repeated |
