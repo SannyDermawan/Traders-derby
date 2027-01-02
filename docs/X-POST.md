@@ -22,7 +22,7 @@ Three options. Post one by hand, then put its link in the submission form. Image
 >
 > Traders Derby, BNB Privacy Hackathon, Four.meme track.
 
-Use option 2 only when the TOAST Cup is on BSC testnet. Until then the site shows sample wallets.
+The TOAST Cup ran on BSC testnet on 2 January 2027, so option 2 can be used.
 
 **3**
 

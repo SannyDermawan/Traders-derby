@@ -1,7 +1,7 @@
 # Test record
 
 Exactly as it ran, failures included. "Not done" means not done.
-Machine: Linux container, 4 cores, 16 GB, Node.js 22. Dates are 1 January 2027.
+Machine: Linux container, 4 cores, 16 GB, Node.js 22. Runs are from 1 January 2027 unless a row says otherwise.
 
 ## Summary
 
@@ -17,7 +17,11 @@ Machine: Linux container, 4 cores, 16 GB, Node.js 22. Dates are 1 January 2027.
 | Recompute the local TOAST Cup, `npm run verify` | 37 of 37 scores match, same winner |
 | Design against the approved preview | Four sizes, see [ui-check](ui-check/README.md) |
 | Deployed site, simulation mode, Chromium | One full round played by hand, from Start to the three-wallet screen |
-| **BSC testnet** | **Not done.** Needs the owner's funded test wallet. No testnet addresses, hashes or times exist yet |
+| **BSC testnet** setup, 2 January 2027 | Finished on the first try: [public run](https://github.com/SannyDermawan/Traders-derby/actions/runs/53254252707), 671 s, 275 transactions, 0.0484 tBNB gas, 0.0330 tBNB left of 0.2999 |
+| BSC testnet, one full 12-player round by a script | 115.2 s from wallet to money received. 0.00045 tBNB arrived at a new wallet |
+| BSC testnet, `npm run verify` | TOAST Cup 37 of 37 scores match, 12-player round 12 of 12, same winners |
+| BSC testnet, read back from a public node | 26 of 26 addresses hold code, 76 of 76 saved transactions succeeded |
+| **Five timed rounds on testnet on the website, by a person** | **Not done** |
 | **Real MetaMask, Binance Wallet, Trust Wallet** | **Not done.** Tested with a stand-in that speaks the same protocol |
 | **Phones, Windows, macOS** | **Not done** |
 | **Relayer on free hosting for hours** | **Not done** |
