@@ -78,3 +78,4 @@ dialog.wide{width:min(1000px,100% - 28px)}.fw{display:grid;grid-template-columns
 /* additions to the design: simulation label on every screen size, links in the last dialog */
 .pre.sim{min-height:44px;background:#ff8f2b;color:#07080f;font-weight:500}.pre.sim span{display:inline}
 .tr3 code a,.fr code a,.fr .kv a{text-decoration:underline;text-underline-offset:3px}#kb p{margin:0 0 8px}#pe:empty,#se2:empty,#we:empty{display:none}#pe{margin:8px 0 0!important}
+#say #rsm{width:100%}#say .idl{display:block;margin-top:10px;text-align:center}

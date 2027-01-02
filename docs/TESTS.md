@@ -10,7 +10,7 @@ Machine: Linux container, 4 cores, 16 GB, Node.js 22. Runs are from 1 January 20
 | Contract tests, `npm test` | 33 of 33 pass |
 | Privacy tests, `npm test` | 10 of 10 pass |
 | Planted bugs, `npm run test:bugs` | 22 of 22 caught. The first run caught 21, see below |
-| Problem states, `npm run test:states` | 11 of 11 pass. The first runs had failures, see below |
+| Problem states, `npm run test:states` | 14 of 14 pass on a fresh local chain, 2 January. The first runs had failures, see below |
 | Judge flow on the local chain, six runs in a row, `npm run test:flow -- --runs 6` | 83.2 to 93 seconds from Start to money received. The first set stopped at round five, see below |
 | Fresh clone with no internet | Clone 1 s, install 15 s, first page after 6 s, money received 85.6 s after pressing Start |
 | Full testnet setup rehearsed on a local chain, `npm run testnet:rehearse` | Finished: 37-player TOAST Cup, one 12-player round, contests open. 345 transactions, 0.068 BNB gas, at most 0.287 BNB in use |
@@ -68,3 +68,6 @@ Seconds since pressing Start (run 1) or Continue (later runs):
 | Fifth round in a row: "This wallet has 0.00588 test BNB and the deposit needs 0.01107" | The demo wallet was filled once, at the start | It is filled again when low. Six rounds in a row pass |
 | The example leaderboard showed "−NaN%" for a moment | The first animation frame can carry a time before the start | The value can't go below zero |
 | 2 January 2027, first MetaMask try on the website: the round was a simulation, nothing reached the chain | The server had a key it could not read, and the site still promised testnet | The site checks the key before it promises testnet. The MetaMask test has to be repeated |
+| 2 January 2027, MetaMask on the website stopped with "Something went wrong with MetaMask" | The real reason was not shown, so we don't know it | Known wallet errors have their own message, unknown ones show their code |
+| 2 January 2027, after connecting from the header the page looked like a running round with a flat price and dead buttons | Nothing said that a round had not started | Connecting on that page goes straight into a round, and the Start button is large |
+| The proof workers on the server never ran. Every proof was made in the main thread | The proof library can't load inside a worker thread | Removed the workers. Proofs wait for each other, which was as fast in our measurement: 11 proofs in 7.3 s on two cores |

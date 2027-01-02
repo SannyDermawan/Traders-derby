@@ -35,7 +35,7 @@ const only = process.argv[2];
 const list = only ? BUGS.filter((b) => b[0].includes(only)) : BUGS;
 const run = (cmd, args, cwd) =>
   new Promise((done) => {
-    const p = spawn(cmd, args, { cwd, env: { ...process.env, DERBY_ROOT: cwd, DERBY_PROVERS: '1' } });
+    const p = spawn(cmd, args, { cwd, env: { ...process.env, DERBY_ROOT: cwd } });
     let out = '';
     p.stdout.on('data', (d) => (out += d));
     p.stderr.on('data', (d) => (out += d));

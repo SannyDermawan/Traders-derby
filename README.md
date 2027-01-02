@@ -268,7 +268,7 @@ Measured on 1 and 2 January 2027. Rows without a network ran on the local chain.
 | Fresh clone without internet, same path | 85.6 seconds |
 | Contract and privacy tests | 43 of 43 pass |
 | Bugs planted in the contracts | 22 of 22 caught (21 in the first run) |
-| Problem states, such as a rejected wallet or a lost connection | 11 of 11 pass |
+| Problem states, such as a rejected wallet or a lost connection | 14 of 14 pass |
 | BSC testnet, one full round run by a script, wallet to money received | 115.2 seconds |
 | BSC testnet, scores recomputed from the chain | 49 of 49 match, in two contests |
 | BSC testnet, five timed rounds played by a person on the website | Not done yet |

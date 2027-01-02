@@ -18,7 +18,7 @@ const rpc = async (method, params = []) => {
 };
 const REAL_FETCH = globalThis.fetch;
 
-async function extension({ name = 'MetaMask', rdns = 'io.metamask', fund = '0.02', chain = '0x61', reject = [], shaky = false, refuseSwitch = false } = {}) {
+async function extension({ name = 'MetaMask', rdns = 'io.metamask', fund = '0.02', chain = '0x61', reject = [], shaky = false, signErrors = [], refuseSwitch = false } = {}) {
   const account = privateKeyToAccount(generatePrivateKey());
   if (Number(fund)) {
     // The relayer uses the same account at the same time, so a counter can be taken. Then try again.
@@ -40,6 +40,7 @@ async function extension({ name = 'MetaMask', rdns = 'io.metamask', fund = '0.02
       if (method === 'eth_requestAccounts' || method === 'eth_accounts') return [account.address];
       if (method === 'eth_chainId') return chain;
       if (method === 'wallet_switchEthereumChain') { if (!refuseSwitch) chain = params[0].chainId; return null; }
+      if (method === 'personal_sign' && signErrors.length) throw signErrors.shift();
       if (method === 'personal_sign') return account.signMessage({ message: shaky && n++ ? 'something else' : { raw: params[0] } });
       if (method === 'eth_sendTransaction') {
         const t = params[0];
@@ -103,6 +104,37 @@ const CASES = {
     p.click('#k7');
     p.click('#jb');
     await p.until('message', () => /has 0.005 test BNB and the deposit needs/.test(p.text('#jm')), 20);
+  },
+  async 'wallet errors while signing, each with its own message'() {
+    const err = (code, message) => Object.assign(new Error(message), { code });
+    const p = await openApp({ url, change: own, wallets: [await extension({ signErrors: [err(4100, 'The requested account and/or method has not been authorized by the user.'), err(-32002, 'Request of type personal_sign already pending'), err(-32603, 'Internal JSON-RPC error.'), 'plain text'] })] });
+    await start(p);
+    choose(p, 'MetaMask');
+    for (const say of ['no longer shares this account', 'already has a request waiting', '-32603', 'plain text']) {
+      await p.until(say, () => p.$('#k7r') && p.text('#kb').includes(say), 30);
+      const before = p.$('#k7r');
+      p.click('#k7r');
+      await p.until('next try', () => p.$('#k7r') !== before, 10);
+    }
+    await p.until('key', () => p.$('#kb [data-pk]') && !p.$('#k7').disabled, 30);
+  },
+  async 'connecting from the header goes straight into a round'() {
+    const p = await openApp({ url });
+    await p.until('welcome', () => p.open('#d1'), 10);
+    p.$('#d1').close();
+    ok(p.$('#rsm.btn'), 'No clear Start button before a round');
+    p.click('#cwb');
+    await p.until('wallet list', () => p.open('#d5'), 5);
+    p.click('#wd');
+    await p.until('key', () => p.open('#d7') && p.$('#kb [data-pk]') && !p.$('#k7').disabled, 30);
+  },
+  async 'the server account can not play'() {
+    const mm = await extension({ fund: '0' });
+    const p = await openApp({ url, change: (info) => ({ ...own(info), server: mm.account.address }), wallets: [mm] });
+    await start(p);
+    choose(p, 'MetaMask');
+    await p.until('message', () => p.text('#we').includes('runs the contest server'), 10);
+    ok(!mm.seen.includes('personal_sign'), 'Asked for a signature anyway');
   },
   async 'wallet signs differently each time'() {
     const p = await openApp({ url, change: own, wallets: [await extension({ shaky: true })] });
