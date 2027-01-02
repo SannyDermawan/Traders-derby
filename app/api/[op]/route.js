@@ -1,6 +1,7 @@
 import { after } from 'next/server';
 import { reasonOf } from '../../../lib/chain/context.js';
 import { deployment } from '../../../lib/deployment.js';
+import { speed } from '../../../lib/provers.js';
 import { decode, encode } from '../../../lib/json.js';
 import { keep, keepStocked, operations, service, UserError } from '../../../lib/server.js';
 
@@ -68,6 +69,7 @@ export async function GET(req, { params }) {
     const s = service();
     return json(s ? { did: await keep(s) } : { did: [] });
   }
+  if (op === 'speed') return json(await speed()); // how long one proof takes on this server, with a throwaway identity
   if (op !== 'coin') return json({ error: 'Not found' }, 404);
   // Name, picture and price of a real Four.meme coin. Cached, because their API is undocumented and limits requests.
   const address = url.searchParams.get('address') ?? '';

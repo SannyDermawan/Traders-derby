@@ -96,10 +96,21 @@ describe('withdrawals', () => {
     const use = (await w.s.coupons(true)).list.includes(me.player.couponCommitment(true, 0));
     const { list } = await w.s.coupons(use);
     const mine = await redemptionFor({ player: me.player, big: use, index: 0, members: list, to: me.main.address, pool: w.payout.address });
-    const sent = await w.s.pay(contest, [mine], { seconds: 6 });
+    // The bots' withdrawals travel through the visitor's page. Nobody may read where they go: the one left over is the visitor's.
+    const sealed = (await Promise.all([0, 1, 2, 3].map((i) => w.s.mixer(contest, i)))).filter(Boolean);
+    assert.equal(sealed.length, 4);
+    for (const [i, x] of sealed.entries()) {
+      const plain = Buffer.from(x, 'base64').toString('latin1').toLowerCase();
+      assert.ok(!plain.includes(w.s.payoutWallet(contest, i).slice(2).toLowerCase()) && !plain.includes('proof'));
+      assert.equal(w.s.unseal(contest, x).to, w.s.payoutWallet(contest, i));
+      assert.equal(w.s.unseal(w.payout.address, x), null, 'works for another contest');
+      assert.equal(w.s.unseal(contest, x.slice(0, 40) + (x[40] === 'A' ? 'B' : 'A') + x.slice(41)), null, 'a changed one is accepted');
+    }
+    assert.equal(new Set(sealed.map((x) => x.length)).size, 1, 'the length gives something away');
+    const sent = await w.s.pay(contest, [mine], { seconds: 6, mixers: [...sealed, sealed[0]] });
     const all = [];
     for (const hash of sent) all.push(...decodeFunctionData({ abi: w.payout.abi, data: (await w.ctx.pub.getTransaction({ hash })).input }).args[0]);
-    assert.ok(all.length > 1, 'the withdrawal went out alone');
+    assert.equal(all.length, 5, 'the withdrawal went out without the four bots');
     for (const kind of [true, false]) assert.ok(new Set(all.filter((x) => x.big === kind).map((x) => x.proof.merkleTreeRoot)).size <= 1);
     assert.ok(all.some((x) => x.to.toLowerCase() === me.main.address.toLowerCase()));
   });
