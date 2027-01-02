@@ -280,7 +280,7 @@ if (one && (CASES[one] || HIDDEN[one])) {
 const names = Object.keys(CASES).filter((n) => !one || n.includes(one));
 const queue = [...names];
 let bad = 0;
-await Promise.all(Array.from({ length: 3 }, async () => {
+await Promise.all(Array.from({ length: 2 }, async () => {
   while (queue.length) {
     const n = queue.shift();
     const { code, out } = await child(n);

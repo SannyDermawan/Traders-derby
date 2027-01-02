@@ -297,13 +297,13 @@ Measured on 1 and 2 January 2027. Rows without a network ran on the local chain.
 
 | What | Result |
 | --- | --- |
-| Start to money received, six rounds in a row | 83.2 to 93 seconds |
+| Start to money received, six rounds in a row | 87.3 to 98.6 seconds |
 | Fresh clone without internet, same path | 85.6 seconds |
 | Contract and privacy tests, on Linux and Windows 11 | 43 of 43 pass |
 | Bugs planted in the contracts | 22 of 22 caught (21 in the first run) |
 | Problem states, such as a rejected wallet or a lost connection | 14 of 14 pass |
 | BSC testnet, one full round run by a script, wallet to money received | 115.2 seconds |
-| The public website on BSC testnet, Start to money received, two rounds with scripted button presses | 151.2 and 152.5 seconds |
+| The public website on BSC testnet, Start to money received, two rounds with scripted button presses | 151.2 and 152.5 seconds, before the wallets opened faster. Not measured again yet |
 | BSC testnet, scores recomputed from the chain | 49 of 49 match, in two contests |
 | BSC testnet, five timed rounds played by a person on the website | Not done yet |
 | Real wallet extensions, phones | Not done yet |

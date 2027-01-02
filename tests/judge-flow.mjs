@@ -73,5 +73,5 @@ console.log('Other hosts contacted:', outside.join(', ') || 'none');
 if (errors.length) console.log('Unhandled errors:', errors);
 if (opt('save')) fs.writeFileSync(opt('save'), JSON.stringify({ date: new Date().toISOString(), mode: info.mode, url, results, requests: calls.length, leaks: leaks.length, outside }, null, 1));
 const slow = Math.max(...results.map((r) => r.seconds['paid to a new wallet']));
-console.log(slow < 180 ? `PASS: slowest run ${slow}s, under 3 minutes` : `FAIL: slowest run ${slow}s, over 3 minutes`);
-process.exit(leaks.length || errors.length || slow >= 180 ? 1 : 0);
+console.log(slow < 120 ? `PASS: slowest run ${slow}s, under 2 minutes` : `FAIL: slowest run ${slow}s, over 2 minutes`);
+process.exit(leaks.length || errors.length || slow >= 120 ? 1 : 0);

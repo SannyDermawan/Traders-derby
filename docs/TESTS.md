@@ -16,12 +16,14 @@ Machine: Linux container, 4 cores, 16 GB, Node.js 22. Runs are from 1 January 20
 | Full testnet setup rehearsed on a local chain, `npm run testnet:rehearse` | Finished: 37-player TOAST Cup, one 12-player round, contests open. 345 transactions, 0.068 BNB gas, at most 0.287 BNB in use |
 | Recompute the local TOAST Cup, `npm run verify` | 37 of 37 scores match, same winner |
 | Design against the approved preview | Four sizes, see [ui-check](ui-check/README.md) |
+| The same six runs after wallet opening was split up for the public website, 2 January | 87.3 to 98.6 seconds. A little slower here, because page and server share one machine |
+| One proof on the public website's server, 2 January | 2.1 to 2.7 s, so 11 in a row take about 25 s. Each now has its own request |
 | Deployed site, simulation mode, Chromium | One full round played by hand, from Start to the three-wallet screen |
 | **BSC testnet** setup, 2 January 2027 | Finished on the first try: [public run](https://github.com/SannyDermawan/Traders-derby/actions/runs/53254252707), 671 s, 275 transactions, 0.0484 tBNB gas, 0.0330 tBNB left of 0.2999 |
 | BSC testnet, one full 12-player round by a script | 115.2 s from wallet to money received. 0.00045 tBNB arrived at a new wallet |
 | BSC testnet, `npm run verify` | TOAST Cup 37 of 37 scores match, 12-player round 12 of 12, same winners |
 | BSC testnet, read back from a public node | 26 of 26 addresses hold code, 76 of 76 saved transactions succeeded |
-| The public website on BSC testnet, two rounds with scripted button presses, 2 January | 151.2 and 152.5 s from Start to money received. Opening the 12 wallets took 69.9 and 59.6 s of that |
+| The public website on BSC testnet, two rounds with scripted button presses, 2 January | 151.2 and 152.5 s from Start to money received. Opening the 12 wallets took 69.9 and 59.6 s of that. Measured before the change below, **not measured again yet** |
 | Windows 11, Node.js 24, `npm test` and one `npm run test:flow`, 2 January | 43 of 43 pass, money received after 84.6 s |
 | `npm run verify` on testnet, repeated later on 2 January | **Failed.** The public node had already deleted the old blocks: "pruned history unavailable". Every other public node we tried failed too |
 | **Five timed rounds on testnet on the website, by a person** | **Not done** |
@@ -73,4 +75,8 @@ Seconds since pressing Start (run 1) or Continue (later runs):
 | 2 January 2027, first MetaMask try on the website: the round was a simulation, nothing reached the chain | The server had a key it could not read, and the site still promised testnet | The site checks the key before it promises testnet. The MetaMask test has to be repeated |
 | 2 January 2027, MetaMask on the website stopped with "Something went wrong with MetaMask" | The real reason was not shown, so we don't know it | Known wallet errors have their own message, unknown ones show their code |
 | 2 January 2027, after connecting from the header the page looked like a running round with a flat price and dead buttons | Nothing said that a round had not started | Connecting on that page goes straight into a round, and the Start button is large |
+| 2 January 2027, opening 12 wallets took 27 to 67 s on the public website | The server made 11 proofs one after the other, and a second server instance often began again from zero | Each proof has its own request before the deposit, and the page brings them back. Goal: two minutes for the whole flow |
+| Opening the join dialog twice could start two rounds and block trading | Both searches for a seat finished, and the second replaced the first | One search at a time |
+| Many practice rounds would have pushed KITE Sprint off the contests page | The page only looked at the 12 newest rounds | It looks at the 80 newest |
+| Problem states failed when run again on the same chain: 13, 12 and 12 of 14 | Two rounds prepared at once counted the same test money twice, and three pages at a time overloaded one machine | Rounds are prepared one after the other, the test runs two pages at a time. Two runs in a row pass 14 of 14 |
 | The proof workers on the server never ran. Every proof was made in the main thread | The proof library can't load inside a worker thread | Removed the workers. Proofs wait for each other, which was as fast in our measurement: 11 proofs in 7.3 s on two cores |
