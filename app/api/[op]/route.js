@@ -2,7 +2,7 @@ import { after } from 'next/server';
 import { reasonOf } from '../../../lib/chain/context.js';
 import { deployment } from '../../../lib/deployment.js';
 import { decode, encode } from '../../../lib/json.js';
-import { keep, operations, service, UserError } from '../../../lib/server.js';
+import { keep, keepStocked, operations, service, UserError } from '../../../lib/server.js';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -35,7 +35,12 @@ export async function POST(req, { params }) {
     const text = await req.text();
     if (text.length > 400_000) return json({ error: 'The request was too large.' }, 413);
     const result = await operations[op](s, text ? decode(text) : {}, req);
-    if (op === 'seat') after(() => keep(s).catch(() => {}));
+    // `after` keeps a serverless function alive until this is done. Plain timers there stop with the answer.
+    if (op === 'seat') after(async () => {
+      if (!result.left) await new Promise((f) => setTimeout(f, 4000)).then(() => keepStocked(s)); // after this visitor's own steps
+      await keep(s).catch(() => {});
+    });
+    if (op === 'pay') after(() => keepStocked(s));
     return json(result ?? { ok: true });
   } catch (e) {
     if (e instanceof UserError) return json({ error: e.message, code: e.code }, 400);
