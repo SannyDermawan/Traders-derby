@@ -21,9 +21,12 @@ Machine: Linux container, 4 cores, 16 GB, Node.js 22. Runs are from 1 January 20
 | BSC testnet, one full 12-player round by a script | 115.2 s from wallet to money received. 0.00045 tBNB arrived at a new wallet |
 | BSC testnet, `npm run verify` | TOAST Cup 37 of 37 scores match, 12-player round 12 of 12, same winners |
 | BSC testnet, read back from a public node | 26 of 26 addresses hold code, 76 of 76 saved transactions succeeded |
+| The public website on BSC testnet, two rounds with scripted button presses, 2 January | 151.2 and 152.5 s from Start to money received. Opening the 12 wallets took 69.9 and 59.6 s of that |
+| Windows 11, Node.js 24, `npm test` and one `npm run test:flow`, 2 January | 43 of 43 pass, money received after 84.6 s |
+| `npm run verify` on testnet, repeated later on 2 January | **Failed.** The public node had already deleted the old blocks: "pruned history unavailable". Every other public node we tried failed too |
 | **Five timed rounds on testnet on the website, by a person** | **Not done** |
 | **Real MetaMask, Binance Wallet, Trust Wallet** | **Not done.** Tested with a stand-in that speaks the same protocol |
-| **Phones, Windows, macOS** | **Not done** |
+| **Phones, macOS** | **Not done** |
 | **Relayer on free hosting for hours** | **Not done** |
 | **BLS12-381 circuit** | **Not built** |
 

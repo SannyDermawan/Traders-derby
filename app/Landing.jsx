@@ -9,5 +9,5 @@ export default function Landing({ html, cup }) {
     done.current = true;
     mountLanding({ cup });
   }, [cup]);
-  return <div style={{ display: 'contents' }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className="home" style={{ display: 'contents' }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />;
 }

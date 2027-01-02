@@ -1,5 +1,6 @@
 import { cupForLanding, publicDeployment } from '../lib/deployment.js';
 import { markup } from '../lib/markup.js';
+import './styles/landing.css';
 import Landing from './Landing.jsx';
 
 export const dynamic = 'force-dynamic';

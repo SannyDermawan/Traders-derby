@@ -1,83 +1,87 @@
 # Traders Derby
 
-**Win trading contests on Four.meme coins. Keep your main wallet private.**
+**Win a Four.meme trading contest under any name. Everyone can check your score. Nobody can look up your main wallet from it.**
+
+You join with your main wallet and trade with a separate contest wallet. Nothing public ties the two together. The trades, the scores and the prize stay on the blockchain, where anyone can check them.
+
+**What that looks like.** LuckyShiba finishes a contest. Everyone sees the name, the score and every trade. They also see a list of 12 main wallets that paid the same deposit. What they don't see is which of the 12 is LuckyShiba.
+
+[**Play a round**](https://traders-derby.vercel.app/app) · [Website](https://traders-derby.vercel.app) · [Contracts](#contracts-and-transactions) · [Test record](docs/TESTS.md) · [Limits](#limits) · Video: pending
 
 ![Three players on a podium, each holding a contest wallet while their main wallet stays under a cloth](docs/img/x-post.jpg)
 
-**Website:** https://traders-derby.vercel.app · **Video:** pending, the link goes here · **Network:** BSC testnet (chain 97) and a local chain. Mainnet is switched off in the code.
+## At a glance
 
-> **Status on 2 January 2027.** The contracts are on BSC testnet, and one full round and a 37-player contest have run there. The website plays on testnet when its relayer has a key. Without one it plays a round simulated in your browser, and every screen says "Simulation, not on the blockchain".
+| | |
+| --- | --- |
+| **For** | Meme coin traders who want the win to be public and their main wallet left alone, and creators who launch a coin on Four.meme |
+| **Stays private** | Which main wallet owns which contest wallet, and who owns the wallet that receives the money |
+| **Stays public** | Who joined, every contest trade, every score, and the prize |
+| **Who can still guess** | Our server, from timing and connections. [Full table](#who-can-see-what) |
+| **Runs on** | BSC testnet (chain 97) and a local chain. Mainnet is switched off in the code |
+| **Status, 2 January 2027** | The contracts are on testnet. A full 12-player round and a 37-player contest ran there. No audit |
 
-## Why
-
-Meme traders on Four.meme want to win and be known. But every transaction on BNB Chain is public. Once people find your main wallet, they can see what you hold and copy your moves. That is why some traders use a second account. Traders Derby protects their privacy: join a Four.meme coin contest and prove your result without revealing your main wallet.
-
-What we could find in public sources:
-
-- **Trading contests for Four.meme coins exist.** BNB Chain announced [a 10-day contest with Four.meme and 100,000 USDT in prizes](https://www.bnbchain.org/en/blog/bnb-trenching-szn-is-back-win-a-share-of-200k-on-flap-and-four-meme) in August 2026. We have no connection to them or to that contest.
-- **On a prediction market, some traders use extra accounts because they get copied.** Polymarket's newsletter wrote that [top traders now have secondary and tertiary accounts](https://news.polymarket.com/p/copytrade-wars). The same article says some large traders enjoy being copied. Seven months later [the co-founder of a trading tool heard it from traders his team interviewed](https://news.polymarket.com/p/copycat). That is one toolmaker's account, not a survey.
-- **A new wallet is not enough by itself.** In one BNB Chain case, analysts [connected four newly created wallets to one person](https://www.theblock.co/news/defi/2026-08-01-bnb-chain-pursuing-legal-action-against-former-employee-over-memecoin-launched-from-tutorial-wallet-410351). The Block could not verify that claim on its own. Traders Derby does not hide contest trades, so it would not help anyone hide trades like those.
-- **Copying is common in meme coins.** The abstract of [this 2026 paper](https://arxiv.org/abs/2601.08641) calls copy trading "the dominant entry strategy in meme coin markets". We read the abstract only.
-- **We also looked ourselves.** From 300 random Four.meme traders (22 to 29 December 2026), 61 wallets were less than 7 days old, and **46 of 61 new wallets point back to another one**: an ordinary wallet sent them their first BNB. We did not prove that both wallets have the same owner. [Method](docs/RESEARCH.md#300-wallets)
-
-**What nobody has shown, us included:** that traders skip contests because their wallet would be exposed, or that they want contests like this. That is an assumption we still have to test.
-
-## Try it in 3 minutes
+## Try it in about 2 minutes
 
 No wallet, extension or test BNB needed.
 
-1. Open the app, pick a name and a character, and press **Start**.
-2. Choose **Demo wallet**. You get a contest wallet made only for this round. You can see and copy its address and private key.
+1. Open [the app](https://traders-derby.vercel.app/app), pick a name and a character, and press **Start**.
+2. Choose **Demo wallet**. You get a contest wallet made for this round.
 3. Press **Next: pay the deposit** and pay. You are player 12 of 12, so the round starts.
 4. **Buy** and **Sell** for one minute against 11 bots.
 5. Press **Get my money**, make a new wallet, and press **Send**.
-6. The last screen puts your three wallets side by side, so you can look for the link yourself. Then try **Find the winner's wallet**.
 
-## Run it on your computer
+The last screen puts your three wallets side by side, so you can look for the link yourself. After that, try **Find the winner's wallet**.
 
-You need [Node.js](https://nodejs.org) 20.9 or newer. Nothing else: no keys, no `.env`, no faucet, no Foundry, no Docker.
+The trading takes one minute. The rest depends on the network: a whole round took about 1.5 minutes on a local chain and about 2.5 minutes on the public website, where opening 12 wallets on testnet can take a minute. [How we measured](docs/TESTS.md)
 
-```bash
-git clone https://github.com/SannyDermawan/Traders-derby.git
-cd Traders-derby
-npm install
-npm run dev
-```
-
-Open http://localhost:3000. The command starts a chain inside Node with a recorded copy of the same public contracts that run on BSC testnet, deploys ours, and seats 11 bots. The privacy proofs are real ones. After `npm install` it needs no internet and never contacts our server. The one exception is the Create page: looking up a real coin asks Four.meme.
-
-| Command | What it does |
+| A round in progress | What the public sees at the end |
 | --- | --- |
-| `npm run dev` | The site with its own local chain |
-| `npm test` | Contract and privacy tests |
-| `npm run test:states` | The same page with things going wrong: rejected wallet, wrong network, lost connection, taken seat |
-| `npm run test:flow` | Plays the judge flow on a running `npm run dev` by pressing the page's buttons, and times it |
-| `npm run test:bugs` | Plants 22 bugs one at a time and checks that the tests catch each one |
-| `npm run verify -- <contest address>` | Recomputes every score of a contest from the chain |
-| `npm run dev:testnet` | The local site on our BSC testnet contracts (needs a running relayer) |
-| `npm run testnet` | For maintainers: the full testnet setup. `npm run testnet:rehearse` does the same on a local chain |
+| ![The practice round: price chart, contest wallet, result and the Buy and Sell buttons](docs/img/round.jpg) | ![Main wallet, contest wallet and new wallet side by side, with no public link between them](docs/img/three-wallets.jpg) |
+
+## The problem
+
+Meme traders on Four.meme want to win and be known. But every transaction on BNB Chain is public. Once people find your main wallet, they can see what you hold and copy your moves. That is why some traders use a second account. Traders Derby protects their privacy: join a Four.meme coin contest and prove your result without revealing your main wallet.
+
+What we found in public sources:
+
+- **These contests exist.** In August 2026 BNB Chain announced [a 10-day contest with Four.meme and 100,000 USDT in prizes](https://www.bnbchain.org/en/blog/bnb-trenching-szn-is-back-win-a-share-of-200k-on-flap-and-four-meme). We have no connection to them or to that contest.
+- **Copying is common.** The abstract of [a 2026 paper](https://arxiv.org/abs/2601.08641) calls copy trading "the dominant entry strategy in meme coin markets". We read the abstract, not the full paper.
+- **Some traders already use extra accounts.** On Polymarket, a prediction market, [top traders have secondary and tertiary accounts](https://news.polymarket.com/p/copytrade-wars), according to its own newsletter. The same article says some large traders enjoy being copied. Seven months later, [the co-founder of a trading tool](https://news.polymarket.com/p/copycat) said the same about traders his team interviewed. That is one toolmaker's account, not a survey.
+- **A new wallet is not enough by itself.** In one BNB Chain case, an analytics firm said it had [tied four newly created wallets to one person](https://www.theblock.co/news/defi/2026-08-01-bnb-chain-pursuing-legal-action-against-former-employee-over-memecoin-launched-from-tutorial-wallet-410351). The Block could not verify that on its own. Contest trades are public here, so Traders Derby would not hide trades like those.
+
+We also looked ourselves. Among 300 random Four.meme traders from 22 to 29 December 2026, 61 wallets were less than 7 days old. **For 46 of those 61, the first BNB came straight from another ordinary wallet**, which anyone can look up. We did not prove that both wallets have the same owner. [Method](docs/RESEARCH.md#300-wallets)
+
+**Not proven, by us or by anyone we found:** that traders skip contests because their wallet would be exposed, or that they want contests like this. We still have to test that.
+
+## Who it is for
+
+- **Traders** who want a name on the leaderboard without an audience in their main wallet.
+- **Creators who have not launched their coin yet.** The coin's own 1% tax pays for the contest, and everyone can see that the prize is there before entry opens.
+- **Anyone who doubts the result.** Scores can be recalculated from the blockchain without asking us.
 
 ## How it works
 
 ![Money goes from the main wallet through a shared pool to a contest wallet, and through a second shared pool to a new wallet](docs/img/architecture.svg)
 
-1. **Everyone pays the same amount into one pool.** With the deposit goes a commitment, a number that only the player can later open.
+1. **Everyone pays the same amount into one pool.** With the deposit goes a commitment, a number that can later be proven by the player who made it.
 2. **Contest wallets open together.** Each player's browser makes a [Semaphore](https://semaphore.pse.dev) proof that says "one of these deposits is mine" without saying which one. The pool then funds all wallets in one transaction, in random order.
-3. **Trading happens in the contest wallet.** Orders are signed in the browser with a key that is used only for this contest. Each order names the chain, the wallet, a counter, a deadline and a lowest acceptable price. The relayer delivers it and pays the gas. It can't change it.
-4. **One moment decides all scores.** After the end, one transaction values every wallet: BNB plus what its coins would really sell for, minus the starting amount. BNB or coins sent in from outside don't count.
-5. **Money leaves in equal pieces.** Results and the prize enter a second pool as pieces of 0.01 and 0.001 BNB. Any piece goes to any address with another proof, and the address is locked inside that proof.
+3. **Trading happens in the contest wallet.** Orders are signed in the browser with a key made for this contest. Each order names the chain, the wallet, a counter, a deadline and a lowest acceptable price. Our relayer delivers it and pays the gas. It can't change it.
+4. **One moment decides all scores.** One transaction values every wallet: BNB plus what its coins would really sell for, minus the starting amount. BNB or coins sent in from outside don't count.
+5. **Money leaves in equal pieces.** Results and the prize enter a second pool and leave as pieces of 0.01 and 0.001 BNB, to any address, each with its own proof. The address is locked inside the proof.
 
-The coin is launched with Four.meme's OpenFour contracts, with our vault as its tax receiver. The 1% tax on each buy and sell fills the prize. Entry can't open before the prize is fully collected and the coin's pool holds at least 200 times one player's starting amount. After that the creator can't take the prize back. If too few players join, everyone gets the deposit and the fee back.
+If too few players join, everyone gets the deposit and the fee back. Your contest key comes from a signature by your main wallet, so the same wallet can always recover it.
 
-Your contest key comes from a signature by your main wallet, so the same wallet can always recover it. The app asks for the signature twice and stops if the two differ.
+### What Four.meme's OpenFour does here
 
-| Folder | Contents |
-| --- | --- |
-| [`contracts/`](contracts) | Our Solidity contracts |
-| [`lib/service.js`](lib/service.js), [`lib/server.js`](lib/server.js) | Relayer and bots |
-| [`lib/player.js`](lib/player.js), [`lib/privacy.js`](lib/privacy.js) | Keys, signed orders, proofs |
-| [`lib/ui/`](lib/ui), [`app/`](app) | The website |
-| [`lib/chain/`](lib/chain) | The local chain |
+The coin launches through OpenFour, and our [`DerbyVault`](contracts/DerbyVault.sol) is its tax receiver. That one connection pays for the contest:
+
+- The 1% tax on every buy and sell fills the prize.
+- Entry can't open before the prize is fully collected and the coin's pool holds at least 200 times one player's starting amount.
+- After that, the creator can't take the prize back.
+- Players trade on the OpenFour curve, and on PancakeSwap once the curve is full.
+
+OpenFour sets the tax receiver at launch, so this works for new coins, not for coins that already exist. Our testnet coins use [Four.meme's public OpenFour code](https://github.com/four-meme-community), deployed by us. Four.meme has not reviewed or approved this project.
 
 ## Who can see what
 
@@ -91,7 +95,7 @@ Your contest key comes from a signature by your main wallet, so the same wallet 
 
 ### Why the prize goes to a new wallet
 
-The list of main wallets in a contest is public. If one of them suddenly receives 0.50 BNB, everyone knows who won. We simulated a guesser who looks only at amounts, with 37 players ([`node scripts/guess.mjs`](scripts/guess.mjs), arithmetic only, timing not included):
+The list of main wallets in a contest is public. If one of them suddenly receives 0.50 BNB, everyone knows who won. We simulated a guesser who looks at amounts and nothing else, with 37 players ([`node scripts/guess.mjs`](scripts/guess.mjs), timing not included):
 
 | How the winner takes the money | Guessed correctly |
 | --- | --- |
@@ -102,54 +106,23 @@ The list of main wallets in a contest is public. If one of them suddenly receive
 
 The safe amount is what at least 10 other players of the same contest also have. For a deposit of 0.010 BNB that is about 0.006 to 0.014 BNB. The app shows a red warning above it.
 
-### Check it yourself
+### What you can check without trusting us
 
-- **Equal start:** `EntryPool.deposit` refuses any other amount.
-- **Scores:** `npm run verify -- <contest address>` recomputes them from balances in the snapshot block.
-- **Prize:** it is held by the contract before entry opens. `DerbyVault` has no function that lets the organiser withdraw it.
-- **Totals:** `PayoutPool.totalIn()` equals `totalOut()` plus what the pool still holds.
-
-## Features and why they exist
-
-| Feature | Why |
+| Claim | Where to look |
 | --- | --- |
-| Demo wallet | Try everything without installing anything |
-| Own wallet (EIP-6963) | Players pay from a wallet they already use. Only wallets that can use BNB Chain's test network are listed |
-| Any name, six characters | Some traders want to be known, others don't. Names are not verified, and the app says so |
-| Contest wallet | Trading never touches the main wallet. You can export its key |
-| Shared entry pool | Ends the public link between deposit and contest wallet |
-| Trading without pop-ups | Approving every trade is too slow for a short contest |
-| Simple and Detailed view | Beginners see three steps. Detailed adds everyone's chart and a table |
-| Payout in equal pieces | A direct transfer of the prize would reveal the winner's wallet |
-| Safe amount, warning, and "Send anyway, I need it fast" | You decide, and you know what it costs you |
-| Find the winner's wallet | You can test the claim instead of believing it |
-| Create a contest | Paste a coin, see the collected prize and the pool, and open only when both are enough |
-| One-minute practice with 11 bots | A full round in under 3 minutes at any hour |
-| Rules and [privacy limits](app/privacy/page.jsx) | The limits are part of the product |
+| Everyone starts with the same amount | `deposit` in [`EntryPool.sol`](contracts/EntryPool.sol) refuses any other amount |
+| The organiser can't withdraw the prize | [`DerbyVault.sol`](contracts/DerbyVault.sol) has no function for it |
+| The pool pays out what came in | `totalIn()` equals `totalOut()` plus what [`PayoutPool.sol`](contracts/PayoutPool.sol) still holds |
+| The scores are right | [Recalculate them](#check-the-scores-yourself) |
+| Your key never leaves the browser | `npm run test:flow` checks every request the page sends |
 
-Left out on purpose: X login and identity checks (they would reveal who you are), forced selling at the end (it could crash the price), USDT, and contests for coins that already exist (the tax is set at launch).
+## Contracts and transactions
 
-## BSC testnet contracts
+Deployed to BSC testnet on 2 January 2027 from [`0xa65fea56…12ac06C`](https://testnet.bscscan.com/address/0xa65fea56D1F9AcE53B5516A8362BC1A6612ac06C) by [this public run](https://github.com/SannyDermawan/Traders-derby/actions/runs/53254252707).
 
-Deployed on 2 January 2027 from [`0xa65fea56D1F9AcE53B5516A8362BC1A6612ac06C`](https://testnet.bscscan.com/address/0xa65fea56D1F9AcE53B5516A8362BC1A6612ac06C) by [this public run](https://github.com/SannyDermawan/Traders-derby/actions/runs/53254252707).
+### One full round, step by step
 
-| Contract | Address |
-| --- | --- |
-| Entry pool | [`0x666df377def52a5218a1cb9d5ef1526f6d7e8341`](https://testnet.bscscan.com/address/0x666df377def52a5218a1cb9d5ef1526f6d7e8341) |
-| Payout pool | [`0xf9ad0b85ac24c5dada542cf4f1f162a94ba18cdd`](https://testnet.bscscan.com/address/0xf9ad0b85ac24c5dada542cf4f1f162a94ba18cdd) |
-| Contest | [`0x0f62824d1f1b24894babc3299683761b23d1ad3f`](https://testnet.bscscan.com/address/0x0f62824d1f1b24894babc3299683761b23d1ad3f) |
-| Contest wallet | [`0x8882d737e2c4f62e757a72da06d1131af8514765`](https://testnet.bscscan.com/address/0x8882d737e2c4f62e757a72da06d1131af8514765) |
-| Contest vault template | [`0x5fe4511bf3522a1d8d9e5b3d4e1ba03d37dbb266`](https://testnet.bscscan.com/address/0x5fe4511bf3522a1d8d9e5b3d4e1ba03d37dbb266) |
-| Batcher | [`0x26a61caf47c386a68aa1ac643db3ff41513e2348`](https://testnet.bscscan.com/address/0x26a61caf47c386a68aa1ac643db3ff41513e2348) |
-| Lens | [`0xc9952a4bc4192c2a3457ebcf08bf3297dd232c3f`](https://testnet.bscscan.com/address/0xc9952a4bc4192c2a3457ebcf08bf3297dd232c3f) |
-| Semaphore | [`0xc557d2b1451f11e2f4779e38ee71253d20dda5b7`](https://testnet.bscscan.com/address/0xc557d2b1451f11e2f4779e38ee71253d20dda5b7) |
-| Semaphore verifier | [`0xf1c5443f1b2528c76d3936ceba9517f23a6c149b`](https://testnet.bscscan.com/address/0xf1c5443f1b2528c76d3936ceba9517f23a6c149b) |
-| OpenFour core, our copy | [`0xa7d1dc272a85b724b9bf24e383bf931e8f8d3ddb`](https://testnet.bscscan.com/address/0xa7d1dc272a85b724b9bf24e383bf931e8f8d3ddb) |
-| Toast test coin | [`0x1fb0e35bEBb38C226b7fB9F6CFd974a40b8A5ec0`](https://testnet.bscscan.com/address/0x1fb0e35bEBb38C226b7fB9F6CFd974a40b8A5ec0) |
-| Kite test coin | [`0x48c312fF3Fe9f6491Cbc8Ce9Bdb9b280aef45353`](https://testnet.bscscan.com/address/0x48c312fF3Fe9f6491Cbc8Ce9Bdb9b280aef45353) |
-| Mochi test coin | [`0x61C70Fed8bfd29E452C1895316233A7BCB5CFf0C`](https://testnet.bscscan.com/address/0x61C70Fed8bfd29E452C1895316233A7BCB5CFf0C) |
-
-One full 12-player round (the player and the 11 bots are ours), contest [`0x002437E208Ff6517E59377409B5AAD9636F24dF2`](https://testnet.bscscan.com/address/0x002437E208Ff6517E59377409B5AAD9636F24dF2):
+12 players, all ours: one scripted player and 11 bots. Contest [`0x002437E208Ff6517E59377409B5AAD9636F24dF2`](https://testnet.bscscan.com/address/0x002437E208Ff6517E59377409B5AAD9636F24dF2).
 
 | Step | Transaction | Seconds from the start |
 | --- | --- | --- |
@@ -161,13 +134,11 @@ One full 12-player round (the player and the 11 bots are ours), contest [`0x0024
 | Cash-out into the payout pool | [`0x717a4560…8358ca`](https://testnet.bscscan.com/tx/0x717a456061a99928692de397f4572f0e7449a5ccf077ed7972f588e9998358ca), [`0x76230b40…1a7bbb`](https://testnet.bscscan.com/tx/0x76230b406707be9b6915a633b7919a1047e7f8e788719e0281a4a522701a7bbb), [`0x99656cbd…349c83`](https://testnet.bscscan.com/tx/0x99656cbdc8335378168f42e0bea8235aa6d6ad74db59e5e0c0f78055b9349c83), [`0xef9e9891…017975`](https://testnet.bscscan.com/tx/0xef9e989122c36d1a1a89441fbdad2bd3f1f951e5e18c709357cbd11138017975) | 90 |
 | Paid to a new wallet | [`0x9a59ee3f…dad4d2`](https://testnet.bscscan.com/tx/0x9a59ee3f74324de771de75c984475d598b7a55696cbc09a980892e4005dad4d2), [`0xff035d13…1a840f`](https://testnet.bscscan.com/tx/0xff035d13e9d6fd380a4df85d794bd921f92b28decbb6b1b349321a23511a840f), [`0x669cb672…141828`](https://testnet.bscscan.com/tx/0x669cb6724923c3f633fc6deae32bf7f3f723f0d75833891fe79ce51332141828) | 115.2 |
 
-The new wallet [`0x11490c3cdb6C2f9E64D944e57efD9B04DdD69de4`](https://testnet.bscscan.com/address/0x11490c3cdb6C2f9E64D944e57efD9B04DdD69de4) received 0.00045 tBNB. Our player finished 4th of 12 with -1.644%.
+The new wallet [`0x11490c3c…DdD69de4`](https://testnet.bscscan.com/address/0x11490c3cdb6C2f9E64D944e57efD9B04DdD69de4) received 0.00045 tBNB. Our player finished 4th of 12 with -1.644%.
 
-**TOAST Cup**, contest [`0xDb2255Ee9782047ffA2a04aeBebcCc938eB0b624`](https://testnet.bscscan.com/address/0xDb2255Ee9782047ffA2a04aeBebcCc938eB0b624): 37 test players, all ours. KarmaToad won with +18.194%. Recompute it yourself:
+### TOAST Cup, 37 players
 
-```bash
-npm run verify -- 0xDb2255Ee9782047ffA2a04aeBebcCc938eB0b624
-```
+Contest [`0xDb2255Ee9782047ffA2a04aeBebcCc938eB0b624`](https://testnet.bscscan.com/address/0xDb2255Ee9782047ffA2a04aeBebcCc938eB0b624). All 37 test players are ours. KarmaToad won with +18.194%. Below are both public lists. Nothing public says which line in one belongs to which line in the other.
 
 <details><summary>37 contest wallets and their public results</summary>
 
@@ -255,9 +226,71 @@ npm run verify -- 0xDb2255Ee9782047ffA2a04aeBebcCc938eB0b624
 
 </details>
 
-## Test results
+<details><summary>All 13 contract addresses</summary>
 
-Full record with failures: **[docs/TESTS.md](docs/TESTS.md)**.
+| Contract | Address |
+| --- | --- |
+| Entry pool | [`0x666df377def52a5218a1cb9d5ef1526f6d7e8341`](https://testnet.bscscan.com/address/0x666df377def52a5218a1cb9d5ef1526f6d7e8341) |
+| Payout pool | [`0xf9ad0b85ac24c5dada542cf4f1f162a94ba18cdd`](https://testnet.bscscan.com/address/0xf9ad0b85ac24c5dada542cf4f1f162a94ba18cdd) |
+| Contest | [`0x0f62824d1f1b24894babc3299683761b23d1ad3f`](https://testnet.bscscan.com/address/0x0f62824d1f1b24894babc3299683761b23d1ad3f) |
+| Contest wallet | [`0x8882d737e2c4f62e757a72da06d1131af8514765`](https://testnet.bscscan.com/address/0x8882d737e2c4f62e757a72da06d1131af8514765) |
+| Contest vault template | [`0x5fe4511bf3522a1d8d9e5b3d4e1ba03d37dbb266`](https://testnet.bscscan.com/address/0x5fe4511bf3522a1d8d9e5b3d4e1ba03d37dbb266) |
+| Batcher | [`0x26a61caf47c386a68aa1ac643db3ff41513e2348`](https://testnet.bscscan.com/address/0x26a61caf47c386a68aa1ac643db3ff41513e2348) |
+| Lens | [`0xc9952a4bc4192c2a3457ebcf08bf3297dd232c3f`](https://testnet.bscscan.com/address/0xc9952a4bc4192c2a3457ebcf08bf3297dd232c3f) |
+| Semaphore | [`0xc557d2b1451f11e2f4779e38ee71253d20dda5b7`](https://testnet.bscscan.com/address/0xc557d2b1451f11e2f4779e38ee71253d20dda5b7) |
+| Semaphore verifier | [`0xf1c5443f1b2528c76d3936ceba9517f23a6c149b`](https://testnet.bscscan.com/address/0xf1c5443f1b2528c76d3936ceba9517f23a6c149b) |
+| OpenFour core, our copy | [`0xa7d1dc272a85b724b9bf24e383bf931e8f8d3ddb`](https://testnet.bscscan.com/address/0xa7d1dc272a85b724b9bf24e383bf931e8f8d3ddb) |
+| Toast test coin | [`0x1fb0e35bEBb38C226b7fB9F6CFd974a40b8A5ec0`](https://testnet.bscscan.com/address/0x1fb0e35bEBb38C226b7fB9F6CFd974a40b8A5ec0) |
+| Kite test coin | [`0x48c312fF3Fe9f6491Cbc8Ce9Bdb9b280aef45353`](https://testnet.bscscan.com/address/0x48c312fF3Fe9f6491Cbc8Ce9Bdb9b280aef45353) |
+| Mochi test coin | [`0x61C70Fed8bfd29E452C1895316233A7BCB5CFf0C`](https://testnet.bscscan.com/address/0x61C70Fed8bfd29E452C1895316233A7BCB5CFf0C) |
+
+</details>
+
+### Check the scores yourself
+
+`npm run verify` recalculates every score from the balances and the coin price in the block where the contest ended. With `npm run dev` running in another terminal it checks the local TOAST Cup, 37 of 37 scores:
+
+```bash
+npm run verify -- 0x80308E3B79570C5CF04A232F2eA183af9fEb1F5E
+```
+
+On testnet, both contests above matched on 2 January 2027, 49 of 49 scores. Public testnet nodes delete old blocks' data after a while, and the command stops with an error once that happens. To repeat the testnet check, stop `npm run dev` and set `RPC_URL` to an archive node for BSC testnet. We have not found a free one that works.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20.9 or newer. No keys, no `.env`, no faucet, no Foundry, no Docker.
+
+```bash
+git clone https://github.com/SannyDermawan/Traders-derby.git
+cd Traders-derby
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The command starts a chain inside Node with a recorded copy of the public contracts that run on BSC testnet, deploys ours, and seats 11 bots. The privacy proofs are real ones. After `npm install` it needs no internet, with one exception: looking up a real coin on the Create page asks Four.meme.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | The site with its own local chain |
+| `npm test` | Contract and privacy tests |
+| `npm run test:states` | The same page with things going wrong: rejected wallet, wrong network, lost connection, taken seat |
+| `npm run test:flow` | Plays the judge flow on a running `npm run dev` by pressing the page's buttons, and times it |
+| `npm run test:bugs` | Plants 22 bugs one at a time and checks that the tests catch each one |
+| `npm run verify -- <contest address>` | Recomputes every score of a contest from the chain. See [Check the scores yourself](#check-the-scores-yourself) |
+| `npm run dev:testnet` | The local site on our BSC testnet contracts (needs a running relayer) |
+| `npm run testnet` | For maintainers: the full testnet setup. `npm run testnet:rehearse` does the same on a local chain |
+
+| Folder | Contents |
+| --- | --- |
+| [`contracts/`](contracts) | Our Solidity contracts |
+| [`lib/service.js`](lib/service.js), [`lib/server.js`](lib/server.js) | Relayer and bots |
+| [`lib/player.js`](lib/player.js), [`lib/privacy.js`](lib/privacy.js) | Keys, signed orders, proofs |
+| [`lib/ui/`](lib/ui), [`app/`](app) | The website |
+| [`lib/chain/`](lib/chain) | The local chain |
+
+Built with Solidity, Semaphore v4, OpenFour, Next.js, React, viem and Hardhat.
+
+## Test results
 
 <!-- RESULTS -->
 Measured on 1 and 2 January 2027. Rows without a network ran on the local chain.
@@ -266,10 +299,11 @@ Measured on 1 and 2 January 2027. Rows without a network ran on the local chain.
 | --- | --- |
 | Start to money received, six rounds in a row | 83.2 to 93 seconds |
 | Fresh clone without internet, same path | 85.6 seconds |
-| Contract and privacy tests | 43 of 43 pass |
+| Contract and privacy tests, on Linux and Windows 11 | 43 of 43 pass |
 | Bugs planted in the contracts | 22 of 22 caught (21 in the first run) |
 | Problem states, such as a rejected wallet or a lost connection | 14 of 14 pass |
 | BSC testnet, one full round run by a script, wallet to money received | 115.2 seconds |
+| The public website on BSC testnet, Start to money received, two rounds with scripted button presses | 151.2 and 152.5 seconds |
 | BSC testnet, scores recomputed from the chain | 49 of 49 match, in two contests |
 | BSC testnet, five timed rounds played by a person on the website | Not done yet |
 | Real wallet extensions, phones | Not done yet |
@@ -277,20 +311,42 @@ Measured on 1 and 2 January 2027. Rows without a network ran on the local chain.
 Everything that failed on the way is in [docs/TESTS.md](docs/TESTS.md). Design check: [docs/ui-check](docs/ui-check/README.md).
 <!-- /RESULTS -->
 
+## Why it is built this way
+
+| Choice | Reason |
+| --- | --- |
+| Two pools, not one | The first hides who owns a contest wallet. The second hides where its money goes |
+| Prize from the coin's own tax | The creator doesn't pay up front, and players can see the prize before they join |
+| Trading without pop-ups | Approving every trade is too slow for a short contest |
+| Any name, six characters | Some traders want to be known, others don't. Names are not verified, and the app says so |
+| Safe amount, a warning, and "Send anyway, I need it fast" | You decide, and you know what it costs you |
+| Find the winner's wallet | You can test the claim instead of believing it |
+| One-minute practice with 11 bots | Someone is always there to play against |
+
+Left out on purpose: X login and identity checks (they would reveal who you are), forced selling at the end (it could crash the price), USDT, and contests for coins that already exist. More in [docs/STORY.md](docs/STORY.md).
+
 ## Limits
 
+**Security**
+
 - **BN254.** On 6 December 2026 the Ethereum Foundation wrote that [BN254 "should now be treated as insecure"](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Semaphore v4 uses it. The risk here is a forged proof that drains the pool, not one that reveals who you are. We stay on testnet, and Semaphore takes its verifier as an address, so it can be replaced. We have not built a BLS12-381 circuit.
+- **No audit.** Our own tests are not one.
+
+**Privacy**
+
 - **The winner is one of the players.** With 12 players, a random guess is right 1 time in 12.
 - **Practice rounds hide very little.** 11 of 12 players are labelled bots, so the remaining one is you. Practice shows how it works.
 - **Our relayer sees timing and destinations** and could guess who owns what. The code keeps no database and removes addresses from its error messages. The hosting company has its own connection logs.
 - **Contest trades can be copied.** They are public on purpose. What we protect is the main wallet.
 - **Amounts can match a score.** The wallet that receives the full prize clearly belongs to the winner.
 - **Moving money from the new wallet to the main wallet** connects them again. The app warns about it.
+
+**Fairness and running it**
+
 - **One person can join twice.** Each entry needs its own deposit.
 - **A small pool is cheap to push** from outside the contest. That is why there is a minimum pool size. It makes pushing more expensive, not impossible.
 - **Bots bring long contests forward.** On free hosting, a contest's next stage may start late, when someone visits or the daily timer runs.
 - **Small change stays behind.** Money leaves in whole pieces of 0.001 BNB. What is left below that, up to a tenth of a practice deposit, pays for gas.
-- **No audit.** Our own tests are not one.
 
 **Possible misuse.** A shared pool could be used to hide where money came from. Only fixed contest deposits go in, only contest balances and prizes come out, and contest trades are public. That reduces the risk and doesn't remove it. Real money would need an audit and legal advice first.
 
@@ -304,13 +360,19 @@ Everything that failed on the way is in [docs/TESTS.md](docs/TESTS.md). Design c
 - **Simulation mode:** without a relayer, the site plays the round in the browser with the label "Simulation, not on the blockchain".
 - **Dollar amounts** use one fixed rate, $457 per BNB from 30 December 2026.
 
-## Next steps
+## What comes next
 
-1. Play five timed rounds on testnet in a browser and publish the times.
-2. Replace BN254 with a BLS12-381 circuit, then a small audit.
-3. Ask coin creators who have not launched yet whether they would run a contest, and ask traders whether exposure keeps them away. Until then, demand is unproven.
+1. **Real players.** Five timed rounds on testnet by a person in a browser, with the times published.
+2. **Real demand.** Ask creators who have not launched yet whether they would run a contest, and ask traders whether exposure keeps them away.
+3. **Safer proofs.** Replace BN254 with a BLS12-381 circuit, then a small audit. Nothing with real value before that.
+
+**How it could pay for itself.** This is a proposal, and the 2% part is not built. Players pay a fee of 0.001 BNB per contest, which roughly covers gas. Creators would pay 2% of the prize, and nothing if the contest doesn't finish. Small contests alone would not carry a business.
 
 **Prior work.** Built during the hackathon. The cryptography and the launch curve are not ours: Semaphore v4 and OpenFour do that work.
+
+## Sources
+
+All quotes, dates and what each source does not prove are in [docs/RESEARCH.md](docs/RESEARCH.md#sources-quoted-in-the-readme).
 
 ## License
 
